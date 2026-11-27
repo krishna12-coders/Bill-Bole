@@ -181,7 +181,7 @@ export default function App() {
     }
 
     const recognizer = createSpeechRecognizer({
-      lang: language === "hi" ? "hi-IN" : "en-IN",
+      lang: language === "en" ? "en-IN" : "hi-IN",
       onStart: () => {
         setIsListening(true);
         setInterimTranscript("");
@@ -335,8 +335,8 @@ export default function App() {
       }
     }
 
-    // 5. Step 2: User asks "Haan, mera bill check karo"
-    if (intent === "CHECK_BILL") {
+    // 5. Step 2: User asks "Haan, mera bill check karo" OR confirms "Haan" in welcome step
+    if (intent === "CHECK_BILL" || (step === "welcome" && intent === "CONFIRM_YES")) {
       if (step === "welcome") {
         setStep("awaiting_consumer_no");
         const askMsg = RESPONSES.askConsumerNumber[lang] || RESPONSES.askConsumerNumber.hi;
@@ -378,10 +378,22 @@ export default function App() {
       return;
     }
 
-    // If in confirming payment step and user says yes
-    if (step === "confirming_payment" && intent === "CONFIRM_YES") {
-      setIsPaymentOpen(true);
-      return;
+    // If in confirming payment step and user says yes or no
+    if (step === "confirming_payment") {
+      if (intent === "CONFIRM_YES") {
+        setIsPaymentOpen(true);
+        return;
+      }
+      if (intent === "CONFIRM_NO") {
+        setStep("bill_retrieved");
+        const cancelMsg = {
+          hi: "ठीक है, पेमेंट रद्द कर दिया गया है। आप चाहें तो बिल का हिसाब देख सकते हैं।",
+          hinglish: "Theek hai, payment cancel kar diya gaya hai. Aap chahein toh bill details dekh sakte hain.",
+          en: "Okay, payment has been cancelled. You can review your bill details anytime."
+        };
+        addAssistantMessage(cancelMsg[lang] || cancelMsg.hinglish, lang);
+        return;
+      }
     }
 
     // 8. Step 7: Follow-up queries:

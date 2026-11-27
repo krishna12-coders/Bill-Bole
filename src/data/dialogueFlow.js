@@ -60,20 +60,47 @@ export const COMPLAINT_CATEGORIES = [
   { id: "other", hi: "अन्य समस्या (Other Grievance)", hinglish: "Other Problem (Anya Samasya)", en: "Other Grievance" }
 ];
 
-// Normalization for Awadhi, Bhojpuri, and UP Dialects to standard tokens
+// Normalization for Devanagari, Awadhi, Bhojpuri, and UP/Hinglish ASR variations
 export const DIALECT_MAP = [
+  // Devanagari -> Romanized intent tokens
+  { pattern: /(बिलवा|बिल)/g, replacement: " bill " },
+  { pattern: /(बिजली|विद्युत|करंट|लाइट)/g, replacement: " electricity " },
+  { pattern: /(चेक|जांच|जाँच|देखना|दिखाओ|दिखाइए|बताओ|बताएं|बताइए|कितना)/g, replacement: " check " },
+  { pattern: /(ज़्यादा|ज्यादा|अधिक|बढ़|ढेर)/g, replacement: " zyada " },
+  { pattern: /(क्यों|काहे|किसलिए|वजह|कारण)/g, replacement: " kyun " },
+  { pattern: /(समझाओ|समझाइए|हिसाब|विस्तार)/g, replacement: " samjhao " },
+  { pattern: /(पेमेंट|भुगतान|पे|भरना|भरो|जमा)/g, replacement: " pay " },
+  { pattern: /(पिछले|पिछला|पुराना|पीछे)/g, replacement: " pichhle " },
+  { pattern: /(महीने|महीना|माह)/g, replacement: " mahine " },
+  { pattern: /(तारीख|तिथि|अंतिम|ड्यू डेट|लास्ट डेट|कब)/g, replacement: " due date " },
+  { pattern: /(रिमाइंडर|याद|अलर्ट|सूचना)/g, replacement: " reminder " },
+  { pattern: /(शिकायत|कंप्लेंट|कम्प्लेंट|मीटर|खराब)/g, replacement: " complaint " },
+  { pattern: /(हिन्दी|हिंदी)/g, replacement: " hindi " },
+  { pattern: /(हिंग्लिश)/g, replacement: " hinglish " },
+  { pattern: /(इंग्लिश|अंग्रेजी|अंग्रेज़ी)/g, replacement: " english " },
+  { pattern: /(में|मे)/g, replacement: " mein " },
+  { pattern: /(बात)/g, replacement: " baat " },
+  { pattern: /(बोलो|बोलिए)/g, replacement: " bolo " },
+  { pattern: /(करो|कीजिए|कहिए)/g, replacement: " karo " },
+  { pattern: /(हाँ|हां|जी|बिल्कुल|ठीक है|सही है|आगे बढ़ो)/g, replacement: " haan " },
+  { pattern: /(नहीं|गलत|रद्द|रुको|मत करो)/g, replacement: " nahi " },
+  { pattern: /(पिन|ओटीपी|पासवर्ड)/g, replacement: " pin " },
+  { pattern: /(मदद|सहायता)/g, replacement: " help " },
+
+  // Awadhi / Bhojpuri / Hinglish phonetic variants
   { pattern: /\b(bilwa|bila|billwa)\b/gi, replacement: "bill" },
-  { pattern: /\b(kahe|kahey|kare)\b/gi, replacement: "kyun" },
-  { pattern: /\b(etna|itnaa|jasti|bahute|dher)\b/gi, replacement: "zyada" },
+  { pattern: /\b(kahe|kahey|kare|kyu|kyon)\b/gi, replacement: "kyun" },
+  { pattern: /\b(etna|itnaa|jasti|bahute|dher|jada|jyada|zyaada)\b/gi, replacement: "zyada" },
   { pattern: /\b(aawa|aail|aawal|aayi gawa|aawa ba)\b/gi, replacement: "aaya" },
   { pattern: /\b(humke|hamke|hamaar|hamar)\b/gi, replacement: "mera" },
   { pattern: /\b(batayi|batawa|batao ji|bata din)\b/gi, replacement: "batao" },
   { pattern: /\b(bhugtan|bhare ke ba|jama kare ke ba|bharo)\b/gi, replacement: "pay" },
   { pattern: /\b(shikayat|sikayat|gussa|sikayt)\b/gi, replacement: "complaint" },
   { pattern: /\b(bijli|bijuri|current|light)\b/gi, replacement: "electricity" },
-  { pattern: /\b(pichhla|pichila|previous|agla)\b/gi, replacement: "previous" },
+  { pattern: /\b(pichhla|pichila|pichle|pichla|previous|agla)\b/gi, replacement: "pichhle" },
   { pattern: /\b(kab tak|kab aayi|last date|due)\b/gi, replacement: "due date" },
   { pattern: /\b(yaad dilao|alert|suchna)\b/gi, replacement: "reminder" },
+  { pattern: /\b(chek|kro)\b/gi, replacement: "check" }
 ];
 
 export function normalizeInput(rawText) {
@@ -81,7 +108,7 @@ export function normalizeInput(rawText) {
   for (const { pattern, replacement } of DIALECT_MAP) {
     text = text.replace(pattern, replacement);
   }
-  return text;
+  return text.replace(/\s+/g, " ").trim();
 }
 
 // Convert spoken Hindi or English number words to digit strings
@@ -166,117 +193,71 @@ export function classifyIntent(rawText) {
   // 2. Voice Language Change Commands (Section 4 Requirement!)
   if (
     lower.includes("hindi mein") || lower.includes("hindi me") || lower.includes("hindi bolo") ||
-    lower.includes("switch to hindi") || lower.includes("change to hindi") || lower.includes("हिन्दी में")
+    lower.includes("switch to hindi") || lower.includes("change to hindi") ||
+    (lower.includes("hindi") && (lower.includes("baat") || lower.includes("bolo") || lower.includes("karo") || lower.includes("language")))
   ) {
     return { intent: "CHANGE_LANGUAGE", lang: "hi", confidence: 0.98 };
   }
 
   if (
     lower.includes("hinglish mein") || lower.includes("hinglish me") || lower.includes("hinglish bolo") ||
-    lower.includes("switch to hinglish") || lower.includes("change to hinglish")
+    lower.includes("switch to hinglish") || lower.includes("change to hinglish") ||
+    (lower.includes("hinglish") && (lower.includes("baat") || lower.includes("bolo") || lower.includes("karo") || lower.includes("language")))
   ) {
     return { intent: "CHANGE_LANGUAGE", lang: "hinglish", confidence: 0.98 };
   }
 
   if (
     lower.includes("english mein") || lower.includes("english me") || lower.includes("english please") ||
-    lower.includes("switch to english") || lower.includes("change to english") || lower.includes("speak in english")
+    lower.includes("switch to english") || lower.includes("change to english") || lower.includes("speak in english") ||
+    (lower.includes("english") && (lower.includes("baat") || lower.includes("bolo") || lower.includes("karo") || lower.includes("language")))
   ) {
     return { intent: "CHANGE_LANGUAGE", lang: "en", confidence: 0.98 };
   }
 
-  // 3. Affirmative (Confirmation)
-  if (
-    /^(haan|ha|yes|yep|sure|theek hai|sahii|sahi hai|bilkul|kar do|proceed|aage badho|agree|ok|okay|ha ji|haanji)$/i.test(lower) ||
-    lower.includes("haan aage") || lower.includes("yes proceed") || lower.includes("sahi hai") || lower.includes("haan pay") ||
-    lower.includes("haan proceed") || lower.includes("proceed karo")
-  ) {
-    return { intent: "CONFIRM_YES", confidence: 0.95 };
-  }
-
-  // 4. Negative (Denial / Rejection)
-  if (
-    /^(nahi|nahin|no|nope|cancel|mat karo|ruko|stop|galat hai|galat|wrong|don't)$/i.test(lower) ||
-    lower.includes("galat hai") || lower.includes("nahi karna") || lower.includes("cancel karo")
-  ) {
-    return { intent: "CONFIRM_NO", confidence: 0.95 };
-  }
-
-  // 5. Number Input (Spoken or typed consumer number)
+  // 3. Number Input (Spoken or typed consumer number)
   const extractedDigits = parseSpokenDigits(rawText);
   if (extractedDigits.length >= 8 || (/consumer/i.test(lower) && /\d+/.test(lower))) {
     return { intent: "PROVIDE_CONSUMER_NO", number: extractedDigits, confidence: 0.9 };
   }
 
-  // 6. Follow-up: Previous Month Bill (Step 7 requirement: "Pichhle mahine ka bill dikhao")
+  // 4. Safety: User mentions PIN / OTP / Password
+  if (lower.includes("pin") || lower.includes("otp") || lower.includes("password")) {
+    return { intent: "MENTIONED_PIN", confidence: 0.98 };
+  }
+
+  // 5. Follow-up: Previous Month Bill (Step 7 requirement: "Pichhle mahine ka bill dikhao")
   if (
     lower.includes("pichhle mahine") ||
-    lower.includes("pichla mahine") ||
-    lower.includes("pichla bill") ||
+    lower.includes("pichhle bill") ||
+    lower.includes("pichhle") ||
     lower.includes("last month") ||
     lower.includes("previous bill") ||
-    lower.includes("pichila") ||
     lower.includes("purana bill")
   ) {
     return { intent: "ASK_PREVIOUS_BILL", confidence: 0.95 };
   }
 
-  // 7. Bill Explanation Intent (Step 4: "Mera bill itna zyada kyun aaya?")
+  // 6. Bill Explanation Intent (Step 4: "Mera bill itna zyada kyun aaya?")
   if (
     lower.includes("itna zyada") ||
     lower.includes("zyada kyun") ||
     lower.includes("kyun zyada") ||
-    (lower.includes("kyun") && (lower.includes("zyada") || lower.includes("etna") || lower.includes("itna"))) ||
+    (lower.includes("kyun") && (lower.includes("zyada") || lower.includes("itna") || lower.includes("bill"))) ||
     lower.includes("kyun aaya") ||
     lower.includes("high bill") ||
     lower.includes("why is it high") ||
     lower.includes("why so high") ||
     lower.includes("bill explain") ||
     lower.includes("samjhao") ||
-    lower.includes("kahe etna") ||
     lower.includes("kahe") ||
-    lower.includes("dher aawa") ||
     lower.includes("zyada aaya") ||
     lower.includes("itna bill kyu")
   ) {
     return { intent: "EXPLAIN_BILL", confidence: 0.95 };
   }
 
-  // 8. Bill Checking Intent (Step 2: "Haan, mera bill check karo")
-  if (
-    lower.includes("bill check") ||
-    lower.includes("bill kitna") ||
-    lower.includes("kitna bill") ||
-    lower.includes("bill dekhna") ||
-    lower.includes("bijli ka bill") ||
-    lower.includes("bill batao") ||
-    lower.includes("what is my bill") ||
-    lower.includes("how much is my bill") ||
-    lower.includes("check bill") ||
-    lower.includes("electricity bill") ||
-    lower.includes("bilwa kitna")
-  ) {
-    return { intent: "CHECK_BILL", confidence: 0.95 };
-  }
-
-  // 9. Payment Intent (Step 5: "Mujhe bill pay karna hai")
-  if (
-    lower.includes("bill pay") ||
-    lower.includes("payment karna") ||
-    lower.includes("pay karna") ||
-    lower.includes("bharna hai") ||
-    lower.includes("bill bharo") ||
-    lower.includes("pay my bill") ||
-    lower.includes("make payment") ||
-    lower.includes("jama karna") ||
-    lower.includes("bhugtan") ||
-    lower.includes("upi se pay") ||
-    lower.includes("pay now")
-  ) {
-    return { intent: "PAY_BILL", confidence: 0.95 };
-  }
-
-  // 10. Follow-up: Next Due Date (Step 7: "Meri next due date kab hai?")
+  // 7. Follow-up: Next Due Date (Step 7: "Meri next due date kab hai?")
   if (
     lower.includes("due date") ||
     lower.includes("last date") ||
@@ -288,7 +269,7 @@ export function classifyIntent(rawText) {
     return { intent: "ASK_DUE_DATE", confidence: 0.95 };
   }
 
-  // 11. Follow-up: Reminder (Step 7: "Payment reminder laga do")
+  // 8. Follow-up: Reminder (Step 7: "Payment reminder laga do")
   if (
     lower.includes("reminder") ||
     lower.includes("yaad dila") ||
@@ -299,7 +280,7 @@ export function classifyIntent(rawText) {
     return { intent: "SET_REMINDER", confidence: 0.95 };
   }
 
-  // 12. Follow-up: Complaint / Grievance (Step 7: "Mujhe bill ki complaint karni hai")
+  // 9. Follow-up: Complaint / Grievance (Step 7: "Mujhe bill ki complaint karni hai")
   if (
     lower.includes("complaint") ||
     lower.includes("shikayat") ||
@@ -312,9 +293,57 @@ export function classifyIntent(rawText) {
     return { intent: "REGISTER_COMPLAINT", confidence: 0.95 };
   }
 
-  // 13. Safety: User mentions PIN / OTP / Password
-  if (lower.includes("pin") || lower.includes("otp") || lower.includes("password")) {
-    return { intent: "MENTIONED_PIN", confidence: 0.98 };
+  // 10. Payment Intent (Step 5: "Mujhe bill pay karna hai")
+  if (
+    lower.includes("bill pay") ||
+    lower.includes("payment karna") ||
+    lower.includes("pay karna") ||
+    lower.includes("bharna hai") ||
+    lower.includes("bill bharo") ||
+    lower.includes("pay my bill") ||
+    lower.includes("make payment") ||
+    lower.includes("jama karna") ||
+    lower.includes("bhugtan") ||
+    lower.includes("upi se pay") ||
+    lower.includes("pay now") ||
+    (lower.includes("pay") && lower.includes("bill"))
+  ) {
+    return { intent: "PAY_BILL", confidence: 0.95 };
+  }
+
+  // 11. Bill Checking Intent (Step 2: "Haan, mera bill check karo")
+  if (
+    lower.includes("bill check") ||
+    lower.includes("check bill") ||
+    lower.includes("check my bill") ||
+    lower.includes("bill kitna") ||
+    lower.includes("kitna bill") ||
+    lower.includes("bill dekhna") ||
+    lower.includes("bijli ka bill") ||
+    lower.includes("bill batao") ||
+    lower.includes("what is my bill") ||
+    lower.includes("how much is my bill") ||
+    lower.includes("electricity bill") ||
+    (lower.includes("bill") && (lower.includes("check") || lower.includes("batao") || lower.includes("dekho") || lower.includes("kitna")))
+  ) {
+    return { intent: "CHECK_BILL", confidence: 0.95 };
+  }
+
+  // 12. Affirmative (Confirmation)
+  if (
+    /^(haan|han|ha|yes|yep|yeah|sure|theek hai|sahii|sahi hai|bilkul|kar do|proceed|aage badho|agree|ok|okay|ha ji|haanji|ji)$/i.test(lower) ||
+    lower.includes("haan aage") || lower.includes("yes proceed") || lower.includes("sahi hai") || lower.includes("haan pay") ||
+    lower.includes("haan proceed") || lower.includes("proceed karo")
+  ) {
+    return { intent: "CONFIRM_YES", confidence: 0.95 };
+  }
+
+  // 13. Negative (Denial / Rejection)
+  if (
+    /^(nahi|nahin|na|no|nope|cancel|mat karo|ruko|stop|galat hai|galat|wrong|don't)$/i.test(lower) ||
+    lower.includes("galat hai") || lower.includes("nahi karna") || lower.includes("cancel karo")
+  ) {
+    return { intent: "CONFIRM_NO", confidence: 0.95 };
   }
 
   // 14. Help / Instructions
@@ -384,7 +413,7 @@ export const RESPONSES = {
     en: "Your payment has been successfully completed!"
   }),
 
-  // Step 6: Payment Pending (New requirement)
+  // Step 6: Payment Pending
   paymentPending: () => ({
     hi: "आपका भुगतान प्रक्रियाधीन (Pending) है। बैंक से पुष्टिकरण मिलते ही रसीद अपडेट हो जाएगी।",
     hinglish: "Aapka payment pending state mein hai. Bank se confirmation milte hi receipt update ho jayegi.",
