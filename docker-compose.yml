@@ -1,0 +1,7 @@
+services:
+  bill-bole:
+    build: .
+    container_name: bill-bole-app
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

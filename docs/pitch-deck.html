@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill Bole — Round 2 Pitch Deck (Print to PDF)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .no-print {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .no-print button {
+      background: #ea580c;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .slide {
+      width: 297mm;
+      min-height: 200mm;
+      margin: 24px auto;
+      background: #ffffff;
+      padding: 40px 52px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .slide-header {
+      border-bottom: 3px solid #ea580c;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .slide-tag {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ea580c;
+    }
+    h1 { font-size: 42px; color: #0f172a; margin-bottom: 12px; }
+    h2 { font-size: 28px; color: #0f172a; }
+    h3 { font-size: 19px; color: #ea580c; margin-bottom: 8px; }
+    p, li { font-size: 16px; color: #334155; }
+    ul { padding-left: 22px; space-y: 8px; }
+    li { margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #ea580c;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card.green { border-left-color: #16a34a; }
+    .card.blue { border-left-color: #2563eb; }
+    .metric { font-size: 32px; font-weight: 800; color: #ea580c; }
+    .slide-footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none; }
+      .slide {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        width: 100%;
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <span><strong>Bill Bole — Pitch Deck</strong> (Use Landscape mode when saving as PDF)</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide">
+    <div>
+      <div class="slide-header">
+        <span class="slide-tag">Bill Bole (बिल बोले) • Round 2 Pitch Deck</span>
+        <span class="slide-tag">Voice-First Utility Assistant</span>
+      </div>
+      <div style="margin-top: 48px;">
+        <h1>Bill Bole (बिल बोले)</h1>
+        <p style="font-size: 24px; font-weight: 700; color: #ea580c; margin-bottom: 24px;">
+          "Bas Bolo, Bill Samjho, Payment Karo!"
+        </p>
+        <p style="font-size: 19px; max-width: 780px; color: #334155;">
+          An AI-powered, voice-first electricity bill assistant built for Indian households — enabling elderly citizens, rural families, and low-digital-literacy users to check, understand, and pay electricity bills simply by speaking in Hindi, Hinglish, English, or regional UP/Awadhi/Bhojpuri dialects.
+        </p>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top: 32px;">
+      <div class="card">
+        <h3>Core Innovation</h3>
+        <p>Zero-menu voice navigation with dialect normalization, grouped digit confirmation, plain-language bill explanations, and strict voice PIN safety.</p>
+      </div>
+      <div class="card green">
+        <h3>Accessibility First</h3>
+        <p>Full-website instant switching across Hindi, Hinglish, and English (including by voice command), plus Senior Citizen Mode and 0.8x slow speech.</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Bill Bole — Voice-First Electricity Bill Assistant</span>
+      <span>Slide 1 of 5</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & SOLUTION -->
+  <section class="slide">
+    <div>
+      <div class="slide-header">
+        <span class="slide-tag">01 • Problem &amp; Solution</span>
+        <span class="slide-tag">Bill Bole</span>
+      </div>
+      <h2>Why Electricity Billing Fails Everyday Indian Households</h2>
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card">
+          <h3>The Problem</h3>
+          <ul>
+            <li><strong>Complex English-first apps:</strong> Existing discom portals and UPI apps use cluttered menus, tiny text, and English jargon ("sanctioned load", "regulatory surcharge").</li>
+            <li><strong>Bill shock without explanation:</strong> Users see a sudden jump (e.g., ₹820 to ₹1,250) and cannot tell if it is higher unit usage, tariff slabs, or a billing error.</li>
+            <li><strong>Fear of mistakes &amp; fraud:</strong> Elderly and rural users worry about entering wrong 10-digit consumer numbers, duplicate payments, or sharing UPI PINs.</li>
+            <li><strong>Dialect barrier:</strong> Users speak natural Hindi, Hinglish, Awadhi, or Bhojpuri — not formal textbook commands.</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>Our Solution: Bill Bole</h3>
+          <ul>
+            <li><strong>Speak naturally, zero menus:</strong> Users tap one large microphone button and say <em>"Mera bill check karo"</em> or <em>"Kahe etna bilwa aawa ba?"</em>.</li>
+            <li><strong>Safe number confirmation:</strong> Repeats spoken consumer numbers in pairs (<em>"10 20 30 40 50"</em>) before fetching the bill.</li>
+            <li><strong>Simple Hindi/Hinglish breakdown:</strong> Compares current vs. previous month units (210 vs. 145) and explains every charge plainly.</li>
+            <li><strong>Guardrailed payments:</strong> Requires explicit confirmation, handles Success / Pending / Failed states honestly, and never asks for UPI PINs via voice.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Problem &amp; Solution</span>
+      <span>Slide 2 of 5</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: WHO IT IS FOR -->
+  <section class="slide">
+    <div>
+      <div class="slide-header">
+        <span class="slide-tag">02 • Target Users &amp; Market Size</span>
+        <span class="slide-tag">Bill Bole</span>
+      </div>
+      <h2>Who Bill Bole Is Built For</h2>
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card blue">
+          <h3>Primary User Segments</h3>
+          <ul>
+            <li><strong>Elderly Citizens (60+):</strong> Need large fonts, high contrast, slower spoken responses (0.8x speed), and hands-free guidance without multi-screen forms.</li>
+            <li><strong>Rural &amp; Semi-Urban Households:</strong> Comfortable speaking Hindi, Awadhi, or Bhojpuri, but hesitant to type or navigate complex English payment apps.</li>
+            <li><strong>Working Families:</strong> Want quick voice checks for due dates, previous-month comparisons, WhatsApp/SMS reminders, and fast complaint filing.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Market Opportunity in India</h3>
+          <div style="margin-bottom: 14px;">
+            <div class="metric">300M+</div>
+            <p>Domestic electricity connections across India (including 33M+ UPPCL consumers in Uttar Pradesh alone).</p>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <div class="metric">140M+</div>
+            <p>Senior citizens in India, many relying on family members or local agents (CSC/Jan Seva Kendra) to pay monthly bills.</p>
+          </div>
+          <p><strong>Immediate Wedge:</strong> Uttar Pradesh (UPPCL — PuVVNL, MVVNL, PVVNL, DVVNL) where Hindi, Awadhi, and Bhojpuri dialects dominate.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Who It Is For</span>
+      <span>Slide 3 of 5</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: DEPENDENCIES & RESILIENCE -->
+  <section class="slide">
+    <div>
+      <div class="slide-header">
+        <span class="slide-tag">03 • Dependencies &amp; Fallback Plan</span>
+        <span class="slide-tag">Bill Bole</span>
+      </div>
+      <h2>What Bill Bole Depends On (And If Services Stop or Get Costly)</h2>
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card">
+          <h3>Current Prototype Dependencies (Zero API Cost)</h3>
+          <ul>
+            <li><strong>Browser Web Speech API (STT &amp; TTS):</strong> Runs directly in Chrome/Edge at zero API cost and requires no secret keys.</li>
+            <li><strong>Local Rule + Dialect NLU Engine:</strong> Custom JavaScript intent classifier, Awadhi/Bhojpuri normalizer, and spoken Hindi/English digit parser — 100% deterministic, fast, and offline-capable.</li>
+            <li><strong>React + Vite + Tailwind CSS:</strong> Lightweight static bundle served via Nginx in Docker.</li>
+            <li><strong>Mock UPPCL &amp; BBPS Layer:</strong> Local demonstration accounts and simulated payment outcomes (Success, Pending, Failed).</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>If External Services Get Costly or Stop Working</h3>
+          <ul>
+            <li><strong>If Cloud STT/LLMs (e.g., Whisper/Bhashini/Gemini) get expensive or rate-limited:</strong> Bill Bole automatically falls back to browser Web Speech API + our zero-cost local dialect NLU engine for core bill intents.</li>
+            <li><strong>If Microphone or Speech API is unavailable:</strong> The UI immediately surfaces one-tap Quick Voice Prompt chips and a manual typing drawer so users are never blocked.</li>
+            <li><strong>If Network drops mid-flow:</strong> Entered consumer IDs and conversation transcripts are preserved locally with instant retry recovery.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Technical Dependencies &amp; Cost Resilience</span>
+      <span>Slide 4 of 5</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: LAUNCH PLAN -->
+  <section class="slide">
+    <div>
+      <div class="slide-header">
+        <span class="slide-tag">04 • Go-To-Market &amp; Launch Plan</span>
+        <span class="slide-tag">Bill Bole</span>
+      </div>
+      <h2>How We Reach Our First Users and Scale</h2>
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card blue">
+          <h3>Phase 1: First 1,000 Users (Months 1–2)</h3>
+          <ul>
+            <li><strong>Local Community &amp; Senior Citizen Camps:</strong> Pilot in 5–10 neighborhoods and RWAs in Varanasi &amp; Lucknow with assisted onboarding.</li>
+            <li><strong>Jan Seva Kendra / CSC Partnerships:</strong> Equip local village-level entrepreneurs (VLEs) to let walk-in villagers check and understand bills via voice before paying.</li>
+            <li><strong>Family Referral Loop:</strong> Younger family members set up Bill Bole on parents' phones and share WhatsApp payment receipts.</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>Phase 2: Regional Scale (Months 3–6)</h3>
+          <ul>
+            <li><strong>BBPS &amp; Discom Integration:</strong> Connect with NPCI Bharat BillPay (BBPS) aggregators for live UPPCL bill fetch and UPI deep-link checkout (UPI apps handle PIN securely).</li>
+            <li><strong>WhatsApp Voice Note Bot:</strong> Allow rural users to send a 5-second Hindi/Bhojpuri voice note on WhatsApp to get their bill explained and a payment link.</li>
+            <li><strong>Expand Dialects:</strong> Add Maithili, Marwari, Marathi, and Bengali support using the same modular dialect-map architecture.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Launch Plan</span>
+      <span>Slide 5 of 5</span>
+    </div>
+  </section>
+</body>
+</html>

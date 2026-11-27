@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-800 antialiased;
+    font-family: 'Plus Jakarta Sans', 'Yantramanav', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+}
+
+/* Animations for Voice Pulse and Sound Waves */
+@keyframes wave-bar {
+  0%, 100% {
+    height: 8px;
+  }
+  50% {
+    height: 32px;
+  }
+}
+
+.animate-wave-1 {
+  animation: wave-bar 0.9s ease-in-out infinite;
+}
+.animate-wave-2 {
+  animation: wave-bar 0.7s ease-in-out infinite 0.15s;
+}
+.animate-wave-3 {
+  animation: wave-bar 1.1s ease-in-out infinite 0.3s;
+}
+.animate-wave-4 {
+  animation: wave-bar 0.8s ease-in-out infinite 0.1s;
+}
+.animate-wave-5 {
+  animation: wave-bar 1s ease-in-out infinite 0.25s;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 26px rgba(234, 88, 12, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
+  }
+}
+
+.pulse-mic-listening {
+  animation: pulse-ring 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes ripple-effect {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple-effect 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+/* Custom Scrollbar for Transcript */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
