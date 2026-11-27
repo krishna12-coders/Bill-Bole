@@ -602,7 +602,7 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 space-y-6">
+      <main className="flex-1 max-w-5xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
         {/* Error / Recovery Banner for Noise, Silence, or Network */}
         <ErrorRecoveryBanner
           errorType={errorBanner}
@@ -730,7 +730,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-8 bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
+      <footer className="mt-6 bg-white border-t border-slate-200 pt-5 pb-20 sm:py-6 px-4 text-center text-xs text-slate-500">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
             <strong>{t.name} ({t.hindiName})</strong> - {t.subTagline}.
