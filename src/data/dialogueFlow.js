@@ -380,9 +380,9 @@ export const RESPONSES = {
 
   // Step 3: Bill Retrieval
   billRetrieved: (bill) => ({
-    hi: `आपका इस महीने का बिल ₹${bill.currentBill.toLocaleString("en-IN")} है और अंतिम तारीख 20 नवंबर है।`,
-    hinglish: `Aapka is mahine ka bill ₹${bill.currentBill.toLocaleString("en-IN")} hai aur last date 20 November hai.`,
-    en: `Your bill for this month is ₹${bill.currentBill.toLocaleString("en-IN")} and the due date is 20 November.`
+    hi: `आपका इस महीने का बिल ₹${bill.currentBill.toLocaleString("en-IN")} है और अंतिम तारीख ${bill.dueDate} है।`,
+    hinglish: `Aapka is mahine ka bill ₹${bill.currentBill.toLocaleString("en-IN")} hai aur last date ${bill.dueDate} hai.`,
+    en: `Your bill for this month is ₹${bill.currentBill.toLocaleString("en-IN")} and the due date is ${bill.dueDate}.`
   }),
 
   // Step 4: Bill Explanation
@@ -437,14 +437,14 @@ export const RESPONSES = {
   // Step 7: Next Due Date
   nextDueDate: (bill) => ({
     hi: bill.isPaid
-      ? "आपका इस महीने का बिल जमा हो चुका है। अगला बिल 5 दिसंबर को बनेगा और अंतिम तारीख लगभग 20 दिसंबर होगी।"
-      : `आपके वर्तमान बिल की अंतिम तारीख 20 नवंबर है। कृपया पेनल्टी से बचने के लिए समय पर भुगतान करें।`,
+      ? "आपका इस महीने का बिल जमा हो चुका है। अगला बिल 5 जनवरी को बनेगा और अंतिम तारीख लगभग 20 जनवरी होगी।"
+      : `आपके वर्तमान बिल की अंतिम तारीख ${bill.dueDate} है। कृपया पेनल्टी से बचने के लिए समय पर भुगतान करें।`,
     hinglish: bill.isPaid
-      ? "Aapka vartaman bill chuka diya gaya hai. Agla bill 05 December ko aayega aur due date lagbhag 20 December hogi."
-      : `Aapke current bill ki last date 20 November hai. Kripya timely payment karein.`,
+      ? "Aapka vartaman bill chuka diya gaya hai. Agla bill 05 January ko aayega aur due date lagbhag 20 January hogi."
+      : `Aapke current bill ki last date ${bill.dueDate} hai. Kripya timely payment karein.`,
     en: bill.isPaid
-      ? "Your current bill has been settled. The next billing cycle starts 05 December with due date around 20 December."
-      : `Your current bill due date is 20 November. Please pay on time to avoid surcharge.`
+      ? "Your current bill has been settled. The next billing cycle starts 05 January with due date around 20 January."
+      : `Your current bill due date is ${bill.dueDate}. Please pay on time to avoid surcharge.`
   }),
 
   // Step 7: Previous Month Bill

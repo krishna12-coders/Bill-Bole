@@ -70,7 +70,7 @@ export const TRANSLATIONS = {
       card2Desc: "मीटर खराबी, रीडिंग में त्रुटि या बिजली कटौती की शिकायत सीधे UPPCL में दर्ज कराएं।",
       card2Action: "शिकायत दर्ज करें",
       card3Title: "पेमेंट अलर्ट / Auto Reminder",
-      card3Desc: "20 नवंबर से 2 दिन पहले WhatsApp और SMS पर सूचना पाएं ताकि कोई पेनल्टी न लगे।",
+      card3Desc: "20 दिसंबर से 2 दिन पहले WhatsApp और SMS पर सूचना पाएं ताकि कोई पेनल्टी न लगे।",
       card3Action: "अलर्ट सेट करें"
     },
 
@@ -322,7 +322,7 @@ export const TRANSLATIONS = {
       card2Desc: "Meter fault, galat reading ya power cut ki complaint seedhe UPPCL mein darj karein.",
       card2Action: "Shikayat darj karein",
       card3Title: "Auto Reminder / Payment Alert",
-      card3Desc: "20 November se 2 din pehle WhatsApp aur SMS alert paayein taaki koi penalty na lage.",
+      card3Desc: "20 December se 2 din pehle WhatsApp aur SMS alert paayein taaki koi penalty na lage.",
       card3Action: "Alert set karein"
     },
 
@@ -574,7 +574,7 @@ export const TRANSLATIONS = {
       card2Desc: "Report meter defects, incorrect meter readings, or power outages directly to UPPCL.",
       card2Action: "Register Grievance",
       card3Title: "Auto Payment Reminder",
-      card3Desc: "Receive WhatsApp and SMS reminders 2 days prior to 20 November to avoid surcharges.",
+      card3Desc: "Receive WhatsApp and SMS reminders 2 days prior to 20 December to avoid surcharges.",
       card3Action: "Schedule Alert"
     },
 
