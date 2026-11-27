@@ -110,6 +110,11 @@ export default function App() {
 
   // Add Assistant Response Helper
   const addAssistantMessage = (text, lang = language) => {
+    // Prevent Bill Bole from hearing its own TTS voice through the mic
+    if (isListening) {
+      stopListening();
+    }
+
     const newMsg = {
       sender: "assistant",
       text,
